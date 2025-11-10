@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Quản Lý Học Sinh</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f5f7fa;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    .form-container, table {
+      max-width: 700px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    input, button {
+      padding: 8px;
+      margin: 5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 10px;
+      border-bottom: 1px solid #ccc;
+      text-align: center;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 6px;
+      background-color: #007bff;
+      color: white;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .delete-btn {
+      background-color: #dc3545;
+    }
+    .delete-btn:hover {
+      background-color: #a71d2a;
+    }
+  </style>
+</head>
+<body>
+  <h1>Quản Lý Học Sinh</h1>
+
+  <div class="form-container">
+    <input type="text" id="name" placeholder="Tên học sinh">
+    <input type="number" id="age" placeholder="Tuổi">
+    <input type="text" id="class" placeholder="Lớp">
+    <button onclick="addStudent()">Thêm học sinh</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>STT</th>
+        <th>Tên</th>
+        <th>Tuổi</th>
+        <th>Lớp</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+    <tbody id="studentTable">
+      <!-- Danh sách học sinh sẽ hiển thị ở đây -->
+    </tbody>
+  </table>
+
+  <script>
+    // Mảng lưu trữ danh sách học sinh
+    let students = [];
+
+    // Hàm hiển thị danh sách học sinh ra bảng
+    function renderTable() {
+      const table = document.getElementById('studentTable');
+      table.innerHTML = ""; // Xóa nội dung cũ
+
+      students.forEach((student, index) => {
+        table.innerHTML += `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${student.name}</td>
+            <td>${student.age}</td>
+            <td>${student.className}</td>
+            <td>
+              <button onclick="editStudent(${index})">Sửa</button>
+              <button class="delete-btn" onclick="deleteStudent(${index})">Xóa</button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    // Hàm thêm học sinh
+    function addStudent() {
+      const name = document.getElementById('name').value.trim();
+      const age = document.getElementById('age').value.trim();
+      const className = document.getElementById('class').value.trim();
+
+      if (!name || !age || !className) {
+        alert("Vui lòng nhập đầy đủ thông tin!");
+        return;
+      }
+
+      // Thêm học sinh mới vào mảng
+      students.push({ name, age, className });
+      renderTable();
+
+      // Xóa dữ liệu ô input
+      document.getElementById('name').value = "";
+      document.getElementById('age').value = "";
+      document.getElementById('class').value = "";
+    }
+
+    // Hàm xóa học sinh
+    function deleteStudent(index) {
+      if (confirm("Bạn có chắc muốn xóa học sinh này không?")) {
+        students.splice(index, 1);
+        renderTable();
+      }
+    }
+
+    // Hàm sửa học sinh
+    function editStudent(index) {
+      const student = students[index];
+      const newName = prompt("Nhập tên mới:", student.name);
+      const newAge = prompt("Nhập tuổi mới:", student.age);
+      const newClass = prompt("Nhập lớp mới:", student.className);
+
+      if (newName && newAge && newClass) {
+        students[index] = { name: newName, age: newAge, className: newClass };
+        renderTable();
+      }
+    }
+  </script>
+</body>
+</html>
